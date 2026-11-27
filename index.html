@@ -15,13 +15,20 @@ layout: null
     <title>{{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-     <link rel="icon" href="https://webzveno.github.io/favicon.png" type="image/png">
+    <link rel="icon" href="https://webzveno.github.io/favicon.png" type="image/png">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon.png' | relative_url }}">
     <link rel="canonical" href="{{ '/' | absolute_url }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ site.title }}">
     <meta property="og:description" content="{{ site.description }}">
     <meta property="og:url" content="{{ '/' | absolute_url }}">
+    <meta property="og:image" content="{{ '/favicon.png' | absolute_url }}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ site.title }}">
+    <meta name="twitter:description" content="{{ site.description }}">
+    <meta name="twitter:image" content="{{ '/favicon.png' | absolute_url }}">
 
     <script type="application/ld+json">
     {
@@ -31,6 +38,7 @@ layout: null
           "@type": "WebSite",
           "name": {{ site.title | jsonify }},
           "url": {{ '/' | absolute_url | jsonify }},
+          "inLanguage": "ru-RU",
           "potentialAction": {
             "@type": "SearchAction",
             "target": "{{ '/' | absolute_url }}?q={search_term_string}",
@@ -60,13 +68,25 @@ layout: null
         :root {
             --primary: #005bff;
             --primary-hover: #0046c7;
+            --primary-light: #e8f0ff;
             --bg: #f4f5f7;
             --card: #ffffff;
             --text: #1a1d20;
             --muted: #64748b;
             --border: #e2e8f0;
-            --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-            --shadow-hover: 0 10px 25px rgba(0, 91, 255, 0.12);
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 10px 25px rgba(0, 91, 255, 0.12);
+            --radius-sm: 8px;
+            --radius: 14px;
+            --radius-lg: 18px;
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 20px;
+            --space-6: 24px;
+            --space-8: 32px;
         }
 
         [data-theme="dark"] {
@@ -75,38 +95,67 @@ layout: null
             --text: #f1f5f9;
             --muted: #94a3b8;
             --border: #334155;
-            --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-            --shadow-hover: 0 10px 25px rgba(0, 91, 255, 0.25);
+            --primary-light: #1e3a8a;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 25px rgba(0, 91, 255, 0.25);
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
             background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 0 0 48px;
+            padding: 0 0 var(--space-8);
             line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
             transition: background 0.2s, color 0.2s;
         }
 
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -40px; left: 8px;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            z-index: 1000;
+        }
+        .skip-link:focus { top: 8px; }
+
+        /* ---------- Topbar ---------- */
         .topbar {
             background: var(--card);
             border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 100;
+            backdrop-filter: saturate(1.2);
         }
 
         .topbar-inner {
             max-width: 1080px;
             margin: 0 auto;
-            padding: 12px 16px;
+            padding: var(--space-3) var(--space-4);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: var(--space-3);
         }
 
         .logo {
@@ -116,21 +165,23 @@ layout: null
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: var(--space-2);
+            letter-spacing: -0.01em;
         }
 
         .logo span {
             background: var(--primary);
             color: #fff;
             padding: 2px 8px;
-            border-radius: 8px;
-            font-size: 14px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 700;
         }
 
         .nav-controls {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: var(--space-2);
         }
 
         .btn-icon {
@@ -145,48 +196,64 @@ layout: null
             display: inline-flex;
             align-items: center;
             gap: 6px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .btn-icon:hover { border-color: var(--primary); }
+        .btn-icon:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
         }
 
         .burger-btn { display: none; }
 
+        /* ---------- Drawer ---------- */
         .mobile-drawer-overlay {
             display: none;
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.5);
             z-index: 200;
+            opacity: 0;
+            transition: opacity 0.2s ease;
         }
-        .mobile-drawer-overlay.open { display: block; }
+        .mobile-drawer-overlay.open { display: block; opacity: 1; }
 
         .mobile-drawer {
             position: fixed;
             top: 0;
-            left: -290px;
-            width: 280px;
+            left: 0;
+            width: min(300px, 85vw);
             height: 100%;
             background: var(--card);
             z-index: 201;
-            padding: 20px 16px;
+            padding: var(--space-5) var(--space-4);
             overflow-y: auto;
-            transition: left 0.25s ease;
+            overscroll-behavior: contain;
+            transform: translateX(-100%);
+            transition: transform 0.25s ease;
             border-right: 1px solid var(--border);
+            visibility: hidden;
         }
-        .mobile-drawer.open { left: 0; }
+        .mobile-drawer.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
 
         .drawer-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
-            padding-bottom: 12px;
+            margin-bottom: var(--space-4);
+            padding-bottom: var(--space-3);
             border-bottom: 1px solid var(--border);
             font-weight: 700;
+            font-size: 15px;
         }
 
         .drawer-list {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
         }
 
         .drawer-item {
@@ -200,41 +267,70 @@ layout: null
             cursor: pointer;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            transition: background 0.15s, color 0.15s;
         }
+        .drawer-item:hover { background: var(--bg); }
         .drawer-item.active {
             background: var(--primary);
             color: #fff;
             font-weight: 600;
         }
+        .drawer-item.active:hover { background: var(--primary-hover); }
 
-        .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 0; }
+        /* ---------- Layout ---------- */
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: var(--space-5) var(--space-4) 0;
+        }
 
-        header.hero { text-align: center; margin-bottom: 24px; }
-        h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.02em; }
-        .subtitle { color: var(--muted); font-size: 15px; margin: 0 auto 20px; max-width: 600px; }
+        header.hero {
+            text-align: center;
+            margin-bottom: var(--space-5);
+        }
 
+        h1 {
+            font-size: clamp(22px, 2.5vw + 14px, 30px);
+            margin: 0 0 var(--space-2);
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: clamp(14px, 1vw + 12px, 16px);
+            margin: 0 auto var(--space-5);
+            max-width: 620px;
+        }
+
+        /* ---------- Search ---------- */
         .search-box {
             max-width: 560px;
-            margin: 0 auto 20px;
+            margin: 0 auto var(--space-5);
             position: relative;
         }
 
         .search-input {
             width: 100%;
-            padding: 14px 44px 14px 16px;
+            padding: 13px 44px 13px 16px;
             font-size: 16px;
-            border-radius: 14px;
+            border-radius: var(--radius);
             border: 1px solid var(--border);
             background: var(--card);
             color: var(--text);
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-sm);
             outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
         }
-        .search-input:focus { border-color: var(--primary); }
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
 
         .search-kbd {
             position: absolute;
-            right: 14px;
+            right: 12px;
             top: 50%;
             transform: translateY(-50%);
             background: var(--bg);
@@ -244,38 +340,46 @@ layout: null
             font-size: 12px;
             color: var(--muted);
             pointer-events: none;
+            font-family: inherit;
         }
 
+        /* ---------- Categories ---------- */
         .cat-tabs {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
-            margin-bottom: 24px;
+            gap: var(--space-2);
+            margin-bottom: var(--space-5);
         }
 
         .cat-pill {
             background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 8px 14px;
+            padding: 7px 14px;
             border-radius: 99px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
             transition: all 0.15s;
         }
-        .cat-pill:hover { border-color: var(--primary); }
+        .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .cat-pill:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
         .cat-pill.active {
             background: var(--primary);
             color: #fff;
             border-color: var(--primary);
         }
+        .cat-pill.active:hover { background: var(--primary-hover); color: #fff; }
 
+        /* ---------- Grid / Cards ---------- */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 16px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            gap: var(--space-4);
         }
 
         .card {
@@ -283,8 +387,8 @@ layout: null
             display: flex;
             flex-direction: column;
             background: var(--card);
-            border-radius: 16px;
-            padding: 20px;
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
             text-decoration: none;
             color: inherit;
             box-shadow: var(--shadow);
@@ -294,36 +398,54 @@ layout: null
 
         .card:hover {
             transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
+            box-shadow: var(--shadow-lg);
             border-color: var(--primary);
+        }
+        .card:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+            transform: translateY(-2px);
         }
 
         .card.hidden { display: none; }
 
         .fav-btn {
             position: absolute;
-            top: 14px;
-            right: 14px;
+            top: 12px;
+            right: 12px;
             background: transparent;
             border: none;
             font-size: 20px;
+            line-height: 1;
             cursor: pointer;
             color: var(--muted);
-            opacity: 0.5;
-            padding: 4px;
+            opacity: 0.45;
+            padding: 6px;
             z-index: 2;
+            border-radius: var(--radius-sm);
+            transition: opacity 0.15s, color 0.15s, background 0.15s;
         }
+        .fav-btn:hover { opacity: 1; background: var(--bg); }
         .fav-btn.active { opacity: 1; color: #f59e0b; }
+        .fav-btn:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 1px;
+            opacity: 1;
+        }
 
         .card-top {
             display: flex;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 12px;
+            gap: 10px;
+            margin-bottom: var(--space-3);
         }
 
-        .card-icon { font-size: 32px; line-height: 1; }
-        .card-icon img { width: 32px; height: 32px; object-fit: contain; }
+        .card-icon { font-size: 32px; line-height: 1; display: inline-flex; }
+        .card-icon img {
+            width: 32px; height: 32px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
 
         .card-badge {
             font-size: 11px;
@@ -332,129 +454,195 @@ layout: null
             border-radius: 6px;
             background: var(--bg);
             color: var(--muted);
+            letter-spacing: 0.01em;
         }
 
-        .card-title { font-size: 17px; font-weight: 700; margin: 0 0 6px; padding-right: 20px; }
-        .card-desc { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.45; }
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 6px;
+            padding-right: 24px;
+            line-height: 1.35;
+        }
+        .card-desc {
+            font-size: 14px;
+            color: var(--muted);
+            margin: 0;
+            line-height: 1.45;
+        }
 
+        /* ---------- Ad slots ---------- */
         .rsy-slot {
             min-height: 90px;
-            margin: 28px 0;
+            margin: var(--space-5) 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 12px;
+            border-radius: var(--radius);
             overflow: hidden;
         }
 
+        /* ---------- SEO block ---------- */
         .seo-block {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px 24px;
-            margin-top: 32px;
+            border-radius: var(--radius-lg);
+            padding: var(--space-5) var(--space-6);
+            margin-top: var(--space-6);
             font-size: 14px;
             color: var(--muted);
+            line-height: 1.6;
         }
-        .seo-block h2 { font-size: 18px; color: var(--text); margin: 0 0 8px; }
+        .seo-block h2 {
+            font-size: 18px;
+            color: var(--text);
+            margin: 0 0 var(--space-2);
+        }
+        .seo-block p { margin: 0; }
 
-        .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+        /* ---------- Empty states ---------- */
+        .empty-state {
+            text-align: center;
+            padding: var(--space-8) var(--space-5);
+            color: var(--muted);
+            background: var(--card);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-lg);
+        }
+        .empty-state p { margin: 0; }
 
+        /* ---------- Footer ---------- */
         footer {
             text-align: center;
-            margin-top: 36px;
+            margin-top: var(--space-6);
+            padding: var(--space-5) 0 0;
+            border-top: 1px solid var(--border);
             font-size: 13px;
             color: var(--muted);
         }
+        footer p { margin: 0; }
 
+        /* ---------- Cookie bar ---------- */
         .cookie-bar {
             position: fixed;
-            bottom: 16px;
-            left: 16px;
-            right: 16px;
+            bottom: var(--space-4);
+            left: var(--space-4);
+            right: var(--space-4);
             max-width: 540px;
             margin: 0 auto;
             background: var(--card);
             border: 1px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.18);
-            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+            border-radius: var(--radius);
             padding: 12px 16px;
             display: none;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: var(--space-3);
             z-index: 300;
             font-size: 13px;
         }
+        .cookie-bar.show { display: flex; }
         .cookie-bar button {
             background: var(--primary);
             color: #fff;
             border: none;
             padding: 8px 14px;
-            border-radius: 8px;
+            border-radius: var(--radius-sm);
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
+            transition: background 0.15s;
         }
+        .cookie-bar button:hover { background: var(--primary-hover); }
 
+        /* ---------- Breakpoints ---------- */
         @media (max-width: 768px) {
             .burger-btn { display: inline-flex; }
             .cat-tabs { display: none; }
             .search-kbd { display: none; }
-            h1 { font-size: 23px; }
+            .wrap { padding: var(--space-4) var(--space-3) 0; }
+            .topbar-inner { padding: var(--space-2) var(--space-3); }
+            .grid { gap: var(--space-3); }
+            .card { padding: var(--space-4); }
+            .seo-block { padding: var(--space-4); margin-top: var(--space-5); }
+            .rsy-slot { margin: var(--space-4) 0; }
+            footer { margin-top: var(--space-5); }
+        }
+
+        @media (max-width: 400px) {
+            .cookie-bar {
+                left: var(--space-2);
+                right: var(--space-2);
+                bottom: var(--space-2);
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .cookie-bar button { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
 <body>
+    <a href="#main" class="skip-link">Перейти к содержимому</a>
+
     <header class="topbar">
         <div class="topbar-inner">
             <a class="logo" href="{{ '/' | relative_url }}">Web Zveno<span>Утилиты</span></a>
             <div class="nav-controls">
-                <button class="btn-icon burger-btn" id="openDrawer" type="button">☰ Категории</button>
+                <button class="btn-icon burger-btn" id="openDrawer" type="button" aria-label="Открыть категории">☰ Категории</button>
                 <button class="btn-icon" id="themeToggle" type="button" aria-label="Сменить тему">🌓</button>
             </div>
         </div>
     </header>
 
-    <div class="mobile-drawer-overlay" id="drawerOverlay"></div>
+    <div class="mobile-drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
 
-    <aside class="mobile-drawer" id="mobileDrawer">
+    <aside class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
         <div class="drawer-header">
             <span>Категории сервисов</span>
             <button class="btn-icon" id="closeDrawer" type="button" aria-label="Закрыть">✕</button>
         </div>
-        <div class="drawer-list">
-            <button class="drawer-item active" data-cat="all" type="button">
+        <div class="drawer-list" role="navigation" aria-label="Категории">
+            <button class="drawer-item active" data-cat="all" type="button" aria-pressed="true">
                 <span>Все инструменты</span><span>{{ apps.size }}</span>
             </button>
-            <button class="drawer-item" data-cat="fav" type="button">
+            <button class="drawer-item" data-cat="fav" type="button" aria-pressed="false">
                 <span>★ Избранное</span><span id="favCountMob">0</span>
             </button>
             {%- for cat in categories -%}
                 {%- assign cat_count = all_apps | where: "category", cat | size -%}
-                <button class="drawer-item" data-cat="{{ cat }}" type="button">
+                <button class="drawer-item" data-cat="{{ cat }}" type="button" aria-pressed="false">
                     <span>{{ cat }}</span><span>{{ cat_count }}</span>
                 </button>
             {%- endfor -%}
         </div>
     </aside>
 
-    <main class="wrap">
+    <main class="wrap" id="main">
         <header class="hero">
             <h1>Онлайн-инструменты и калькуляторы</h1>
             <p class="subtitle">Быстрые бесплатные сервисы для расчетов, текста, изображений и бизнеса. Работают мгновенно прямо в браузере.</p>
 
             <div class="search-box">
-                <input type="search" class="search-input" id="searchInput" placeholder="Поиск инструмента…" autocomplete="off">
-                <kbd class="search-kbd">/</kbd>
+                <input type="search" class="search-input" id="searchInput" placeholder="Поиск инструмента…" autocomplete="off" aria-label="Поиск инструмента">
+                <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </div>
 
-            <div class="cat-tabs">
-                <button class="cat-pill active" data-cat="all" type="button">Все ({{ apps.size }})</button>
-                <button class="cat-pill" data-cat="fav" type="button">★ Избранное (<span id="favCountDesk">0</span>)</button>
+            <div class="cat-tabs" role="group" aria-label="Фильтр по категориям">
+                <button class="cat-pill active" data-cat="all" type="button" aria-pressed="true">Все ({{ apps.size }})</button>
+                <button class="cat-pill" data-cat="fav" type="button" aria-pressed="false">★ Избранное (<span id="favCountDesk">0</span>)</button>
                 {%- for cat in categories -%}
                     {%- assign cat_count = all_apps | where: "category", cat | size -%}
-                    <button class="cat-pill" data-cat="{{ cat }}" type="button">{{ cat }} ({{ cat_count }})</button>
+                    <button class="cat-pill" data-cat="{{ cat }}" type="button" aria-pressed="false">{{ cat }} ({{ cat_count }})</button>
                 {%- endfor -%}
             </div>
         </header>
@@ -466,20 +654,21 @@ layout: null
                 <p>Пока нет приложений. Добавьте <code>.html</code> файл в папку <code>apps/</code>.</p>
             </div>
         {%- else -%}
+            <h2 class="sr-only">Каталог инструментов</h2>
             <div class="grid" id="appsGrid">
                 {%- for app in apps -%}
                     {%- assign app_title = app.title | default: app.name | default: "Без названия" -%}
-                    {%- assign app_desc  = app.description | default: app.desc -%}
+                    {%- assign app_desc  = app.description | default: app.desc | default: "" -%}
                     {%- assign app_icon  = app.icon | default: "📱" -%}
                     {%- assign app_cat   = app.category | default: "Разное" -%}
                     <a class="card"
                        href="{{ app.url | relative_url }}"
                        data-url="{{ app.url | relative_url }}"
                        data-cat="{{ app_cat }}"
-                       data-search="{{ app_title | downcase }} {{ app_desc | default: '' | downcase }} {{ app_cat | downcase }} {{ app.keywords | default: '' | downcase }}">
-                        <button class="fav-btn" type="button" data-fav-url="{{ app.url | relative_url }}" aria-label="В избранное">★</button>
+                       data-search="{{ app_title | downcase }} {{ app_desc | downcase }} {{ app_cat | downcase }} {{ app.keywords | default: '' | downcase }}">
+                        <button class="fav-btn" type="button" data-fav-url="{{ app.url | relative_url }}" aria-label="Добавить в избранное">★</button>
                         <div class="card-top">
-                            <span class="card-icon">
+                            <span class="card-icon" aria-hidden="true">
                                 {%- if app_icon contains '/' or app_icon contains 'http' -%}
                                     <img src="{{ app_icon }}" alt="" loading="lazy" decoding="async">
                                 {%- else -%}
@@ -489,7 +678,7 @@ layout: null
                             <span class="card-badge">{{ app_cat }}</span>
                         </div>
                         <h3 class="card-title">{{ app_title }}</h3>
-                        {%- if app_desc -%}
+                        {%- if app_desc != "" -%}
                             <p class="card-desc">{{ app_desc }}</p>
                         {%- endif -%}
                     </a>
@@ -499,7 +688,9 @@ layout: null
                 <p>По вашему запросу ничего не найдено. Попробуйте изменить формулировку или выбрать другую категорию.</p>
             </div>
         {%- endif -%}
-<div class="rsy-slot" id="yandex_rtb_home"></div>
+
+        <div class="rsy-slot" id="yandex_rtb_home_bottom"></div>
+
         <section class="seo-block">
             <h2>Бесплатные веб-сервисы без регистрации</h2>
             <p>Все калькуляторы, конвертеры и генераторы на портале работают локально в вашем браузере. Мы не передаем введенные тексты, цифры и файлы на сторонние серверы — это гарантирует мгновенную скорость работы на смартфонах и компьютерах, а также полную конфиденциальность ваших данных.</p>
@@ -517,110 +708,138 @@ layout: null
 
     <script>
     (function () {
-        // 1. Тема
-        const root = document.documentElement;
-        if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            const isDark = root.getAttribute('data-theme') === 'dark';
+        'use strict';
+
+        /* ---------- 1. Тема ---------- */
+        var root = document.documentElement;
+        try {
+            if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
+        } catch (_) {}
+
+        document.getElementById('themeToggle').addEventListener('click', function () {
+            var isDark = root.getAttribute('data-theme') === 'dark';
             root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+            try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch (_) {}
         });
 
-        // 2. Бургер-меню
-        const drawer = document.getElementById('mobileDrawer');
-        const overlay = document.getElementById('drawerOverlay');
-        const toggleDrawer = (open) => {
+        /* ---------- 2. Бургер-меню ---------- */
+        var drawer = document.getElementById('mobileDrawer');
+        var overlay = document.getElementById('drawerOverlay');
+        var openBtn = document.getElementById('openDrawer');
+        var closeBtn = document.getElementById('closeDrawer');
+
+        function toggleDrawer(open) {
             drawer.classList.toggle('open', open);
             overlay.classList.toggle('open', open);
-        };
-        document.getElementById('openDrawer').addEventListener('click', () => toggleDrawer(true));
-        document.getElementById('closeDrawer').addEventListener('click', () => toggleDrawer(false));
-        overlay.addEventListener('click', () => toggleDrawer(false));
+            drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            if (open && closeBtn) closeBtn.focus();
+        }
+        openBtn.addEventListener('click', function () { toggleDrawer(true); });
+        closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+        overlay.addEventListener('click', function () { toggleDrawer(false); });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) toggleDrawer(false);
+        });
 
-        // 3. Избранное, поиск, фильтрация
-        let favs = JSON.parse(localStorage.getItem('fav_apps') || '[]');
-        let currentCat = 'all';
-        const cards = Array.from(document.querySelectorAll('.card'));
-        const searchInput = document.getElementById('searchInput');
-        const noResults = document.getElementById('noResults');
+        /* ---------- 3. Избранное, поиск, фильтрация ---------- */
+        var favs = [];
+        try { favs = JSON.parse(localStorage.getItem('fav_apps') || '[]'); } catch (_) { favs = []; }
+        var currentCat = 'all';
+
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+        var searchInput = document.getElementById('searchInput');
+        var noResults = document.getElementById('noResults');
 
         function updateFavUI() {
-            document.getElementById('favCountDesk').textContent = favs.length;
-            document.getElementById('favCountMob').textContent = favs.length;
-            document.querySelectorAll('.fav-btn').forEach(btn => {
-                btn.classList.toggle('active', favs.includes(btn.dataset.favUrl));
+            var deskEl = document.getElementById('favCountDesk');
+            var mobEl = document.getElementById('favCountMob');
+            if (deskEl) deskEl.textContent = favs.length;
+            if (mobEl) mobEl.textContent = favs.length;
+            document.querySelectorAll('.fav-btn').forEach(function (btn) {
+                btn.classList.toggle('active', favs.indexOf(btn.dataset.favUrl) !== -1);
             });
         }
 
-        document.querySelectorAll('.fav-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.fav-btn').forEach(function (btn) {
+            btn.addEventListener('click', function (e) {
                 e.preventDefault();
                 e.stopPropagation();
-                const url = btn.dataset.favUrl;
-                favs = favs.includes(url) ? favs.filter(u => u !== url) : [...favs, url];
-                localStorage.setItem('fav_apps', JSON.stringify(favs));
+                var url = btn.dataset.favUrl;
+                var idx = favs.indexOf(url);
+                if (idx === -1) favs.push(url);
+                else favs.splice(idx, 1);
+                try { localStorage.setItem('fav_apps', JSON.stringify(favs)); } catch (_) {}
                 updateFavUI();
                 if (currentCat === 'fav') filterCards();
             });
         });
 
         function filterCards() {
-            const q = searchInput.value.trim().toLowerCase();
-            let visibleCount = 0;
-            cards.forEach(card => {
-                const matchCat = currentCat === 'all'
-                    || (currentCat === 'fav' && favs.includes(card.dataset.url))
+            var q = searchInput.value.trim().toLowerCase();
+            var visibleCount = 0;
+            cards.forEach(function (card) {
+                var matchCat = currentCat === 'all'
+                    || (currentCat === 'fav' && favs.indexOf(card.dataset.url) !== -1)
                     || card.dataset.cat === currentCat;
-                const matchSearch = !q || card.dataset.search.includes(q);
-                const show = matchCat && matchSearch;
+                var matchSearch = !q || (card.dataset.search || '').indexOf(q) !== -1;
+                var show = matchCat && matchSearch;
                 card.classList.toggle('hidden', !show);
                 if (show) visibleCount++;
             });
-            if (noResults) noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+            if (noResults) noResults.style.display = (visibleCount === 0 && cards.length > 0) ? 'block' : 'none';
         }
 
         function setCategory(cat) {
             currentCat = cat;
-            document.querySelectorAll('[data-cat]').forEach(el => {
-                el.classList.toggle('active', el.dataset.cat === cat);
+            document.querySelectorAll('.drawer-item[data-cat], .cat-pill[data-cat]').forEach(function (el) {
+                var isActive = el.dataset.cat === cat;
+                el.classList.toggle('active', isActive);
+                el.setAttribute('aria-pressed', isActive ? 'true' : 'false');
             });
             filterCards();
             toggleDrawer(false);
         }
 
-        document.querySelectorAll('[data-cat]').forEach(btn => {
-            btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+        document.querySelectorAll('.drawer-item[data-cat], .cat-pill[data-cat]').forEach(function (btn) {
+            btn.addEventListener('click', function () { setCategory(btn.dataset.cat); });
         });
 
         searchInput.addEventListener('input', filterCards);
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === '/' && document.activeElement !== searchInput) {
+        document.addEventListener('keydown', function (e) {
+            if (e.key === '/' && document.activeElement !== searchInput && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
                 e.preventDefault();
                 searchInput.focus();
             }
         });
 
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('q')) {
-            searchInput.value = urlParams.get('q');
-            filterCards();
-        }
+        try {
+            var urlParams = new URLSearchParams(window.location.search);
+            var q = urlParams.get('q');
+            if (q) { searchInput.value = q; }
+        } catch (_) {}
 
         updateFavUI();
+        filterCards();
 
-        // 4. Cookie-бар
-        if (!localStorage.getItem('cookie_ok')) {
-            document.getElementById('cookieBar').style.display = 'flex';
-        }
-        document.getElementById('acceptCookie').addEventListener('click', () => {
-            localStorage.setItem('cookie_ok', '1');
-            document.getElementById('cookieBar').style.display = 'none';
+        // Страховка: пересчитать фильтр при возврате по кнопке «Назад» (bfcache)
+        window.addEventListener('pageshow', function () {
+            filterCards();
+            updateFavUI();
         });
 
+        /* ---------- 4. Cookie-бар ---------- */
+        var cookieBar = document.getElementById('cookieBar');
+        var cookieOk = false;
+        try { cookieOk = !!localStorage.getItem('cookie_ok'); } catch (_) {}
+        if (!cookieOk) cookieBar.classList.add('show');
+        document.getElementById('acceptCookie').addEventListener('click', function () {
+            try { localStorage.setItem('cookie_ok', '1'); } catch (_) {}
+            cookieBar.classList.remove('show');
+        });
     })();
     </script>
 
-      <script src="{{ '/ads.js' | relative_url }}"></script>
+    <script src="{{ '/ads.js' | relative_url }}"></script>
 </body>
 </html>
