@@ -12,22 +12,23 @@ layout: null
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#005bff">
-    <title>{{ site.title }}</title>
-    <meta name="description" content="{{ site.description }}">
+    <title>Онлайн-калькуляторы и инструменты — бесплатно, без регистрации</title>
+    <meta name="description" content="Более 300 бесплатных онлайн-калькуляторов и сервисов: НДС, НДФЛ, ипотека, калории, счётчик символов, конвертеры WebP и HEIC, генераторы QR и UTM. Работают в браузере без регистрации.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <link rel="icon" href="https://webzveno.github.io/favicon.png" type="image/png">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/favicon.png' | relative_url }}">
     <link rel="canonical" href="{{ '/' | absolute_url }}">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="{{ site.title }}">
-    <meta property="og:description" content="{{ site.description }}">
+    <meta property="og:title" content="Онлайн-калькуляторы и инструменты — бесплатно, без регистрации">
+    <meta property="og:description" content="Более 300 бесплатных онлайн-калькуляторов: НДС, НДФЛ, ипотека, калории, счётчик символов, конвертеры изображений, генераторы QR и UTM.">
     <meta property="og:url" content="{{ '/' | absolute_url }}">
     <meta property="og:image" content="{{ '/favicon.png' | absolute_url }}">
-    <meta property="og:site_name" content="{{ site.title }}">
+    <meta property="og:image:alt" content="Web Zveno Утилиты — каталог онлайн-инструментов">
+    <meta property="og:site_name" content="Web Zveno Утилиты">
     <meta property="og:locale" content="ru_RU">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="{{ site.title }}">
-    <meta name="twitter:description" content="{{ site.description }}">
+    <meta name="twitter:title" content="Онлайн-калькуляторы и инструменты — бесплатно, без регистрации">
+    <meta name="twitter:description" content="Более 300 бесплатных онлайн-калькуляторов и сервисов для финансов, текста, изображений и бизнеса.">
     <meta name="twitter:image" content="{{ '/favicon.png' | absolute_url }}">
 
     <script type="application/ld+json">
@@ -36,7 +37,7 @@ layout: null
       "@graph": [
         {
           "@type": "WebSite",
-          "name": {{ site.title | jsonify }},
+          "name": "Web Zveno Утилиты",
           "url": {{ '/' | absolute_url | jsonify }},
           "inLanguage": "ru-RU",
           "potentialAction": {
@@ -44,6 +45,12 @@ layout: null
             "target": "{{ '/' | absolute_url }}?q={search_term_string}",
             "query-input": "required name=search_term_string"
           }
+        },
+        {
+          "@type": "Organization",
+          "name": "Web Zveno Утилиты",
+          "url": {{ '/' | absolute_url | jsonify }},
+          "logo": {{ '/favicon.png' | absolute_url | jsonify }}
         },
         {
           "@type": "ItemList",
@@ -58,6 +65,31 @@ layout: null
               "url": {{ app.url | absolute_url | jsonify }}
             }{% unless forloop.last %},{% endunless %}
             {%- endfor -%}
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Сервисы действительно бесплатные?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Да. Все онлайн-калькуляторы и генераторы доступны бесплатно, без регистрации, без подписки и без ограничения по количеству расчётов." }
+            },
+            {
+              "@type": "Question",
+              "name": "Куда передаются мои данные?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Никуда. Все расчёты выполняются локально в браузере на вашем устройстве. Введённые суммы, тексты и файлы не отправляются на серверы сайта." }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли пользоваться сервисами с телефона?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Да. Все инструменты адаптированы под смартфоны и планшеты на Android и iOS, работают в Chrome, Safari, Firefox и Яндекс Браузере." }
+            },
+            {
+              "@type": "Question",
+              "name": "Учитывают ли калькуляторы изменения 2026 года?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Да. Калькуляторы НДС, НДФЛ, УСН и страховых взносов обновлены с учётом ставок и лимитов 2026 года, включая ставку НДС 22% и прогрессивную шкалу НДФЛ." }
+            }
           ]
         }
       ]
@@ -102,7 +134,6 @@ layout: null
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         html { scroll-behavior: smooth; }
 
         body {
@@ -111,7 +142,7 @@ layout: null
             color: var(--text);
             margin: 0;
             padding: 0 0 var(--space-8);
-            line-height: 1.5;
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
             transition: background 0.2s, color 0.2s;
         }
@@ -128,13 +159,14 @@ layout: null
 
         .skip-link {
             position: absolute;
-            top: -40px; left: 8px;
+            top: -48px; left: 8px;
             background: var(--primary);
             color: #fff;
-            padding: 8px 12px;
+            padding: 10px 14px;
             border-radius: var(--radius-sm);
             text-decoration: none;
             z-index: 1000;
+            font-weight: 600;
         }
         .skip-link:focus { top: 8px; }
 
@@ -145,9 +177,7 @@ layout: null
             position: sticky;
             top: 0;
             z-index: 100;
-            backdrop-filter: saturate(1.2);
         }
-
         .topbar-inner {
             max-width: 1080px;
             margin: 0 auto;
@@ -157,7 +187,6 @@ layout: null
             justify-content: space-between;
             gap: var(--space-3);
         }
-
         .logo {
             font-weight: 800;
             font-size: 18px;
@@ -168,7 +197,6 @@ layout: null
             gap: var(--space-2);
             letter-spacing: -0.01em;
         }
-
         .logo span {
             background: var(--primary);
             color: #fff;
@@ -177,13 +205,11 @@ layout: null
             font-size: 13px;
             font-weight: 700;
         }
-
         .nav-controls {
             display: flex;
             align-items: center;
             gap: var(--space-2);
         }
-
         .btn-icon {
             background: var(--bg);
             border: 1px solid var(--border);
@@ -196,14 +222,11 @@ layout: null
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: border-color 0.15s, background 0.15s;
+            min-height: 40px;
+            transition: border-color 0.15s;
         }
         .btn-icon:hover { border-color: var(--primary); }
-        .btn-icon:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
-
+        .btn-icon:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
         .burger-btn { display: none; }
 
         /* ---------- Drawer ---------- */
@@ -217,7 +240,6 @@ layout: null
             transition: opacity 0.2s ease;
         }
         .mobile-drawer-overlay.open { display: block; opacity: 1; }
-
         .mobile-drawer {
             position: fixed;
             top: 0;
@@ -234,11 +256,7 @@ layout: null
             border-right: 1px solid var(--border);
             visibility: hidden;
         }
-        .mobile-drawer.open {
-            transform: translateX(0);
-            visibility: visible;
-        }
-
+        .mobile-drawer.open { transform: translateX(0); visibility: visible; }
         .drawer-header {
             display: flex;
             justify-content: space-between;
@@ -249,18 +267,16 @@ layout: null
             font-weight: 700;
             font-size: 15px;
         }
-
         .drawer-list {
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
-
         .drawer-item {
             background: none;
             border: none;
             text-align: left;
-            padding: 10px 12px;
+            padding: 11px 12px;
             border-radius: 10px;
             color: var(--text);
             font-size: 15px;
@@ -268,7 +284,8 @@ layout: null
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background 0.15s, color 0.15s;
+            min-height: 42px;
+            transition: background 0.15s;
         }
         .drawer-item:hover { background: var(--bg); }
         .drawer-item.active {
@@ -276,7 +293,6 @@ layout: null
             color: #fff;
             font-weight: 600;
         }
-        .drawer-item.active:hover { background: var(--primary-hover); }
 
         /* ---------- Layout ---------- */
         .wrap {
@@ -284,25 +300,48 @@ layout: null
             margin: 0 auto;
             padding: var(--space-5) var(--space-4) 0;
         }
-
         header.hero {
             text-align: center;
             margin-bottom: var(--space-5);
         }
-
         h1 {
-            font-size: clamp(22px, 2.5vw + 14px, 30px);
-            margin: 0 0 var(--space-2);
+            font-size: clamp(22px, 2.6vw + 14px, 32px);
+            margin: 0 0 var(--space-3);
             letter-spacing: -0.02em;
             line-height: 1.2;
         }
-
         .subtitle {
             color: var(--muted);
-            font-size: clamp(14px, 1vw + 12px, 16px);
+            font-size: clamp(14px, 0.9vw + 12px, 16px);
             margin: 0 auto var(--space-5);
-            max-width: 620px;
+            max-width: 680px;
         }
+
+        /* ---------- Hero stats ---------- */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: var(--space-2);
+            max-width: 640px;
+            margin: 0 auto var(--space-5);
+        }
+        .hero-stat {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--space-3) var(--space-2);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-stat strong {
+            display: block;
+            font-size: clamp(16px, 1.2vw + 12px, 20px);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+        .hero-stat span { font-size: 12px; color: var(--muted); }
 
         /* ---------- Search ---------- */
         .search-box {
@@ -310,7 +349,6 @@ layout: null
             margin: 0 auto var(--space-5);
             position: relative;
         }
-
         .search-input {
             width: 100%;
             padding: 13px 44px 13px 16px;
@@ -327,7 +365,6 @@ layout: null
             border-color: var(--primary);
             box-shadow: 0 0 0 3px var(--primary-light);
         }
-
         .search-kbd {
             position: absolute;
             right: 12px;
@@ -351,51 +388,46 @@ layout: null
             gap: var(--space-2);
             margin-bottom: var(--space-5);
         }
-
         .cat-pill {
             background: var(--card);
             border: 1px solid var(--border);
             color: var(--text);
-            padding: 7px 14px;
+            padding: 8px 14px;
             border-radius: 99px;
             font-size: 14px;
             font-weight: 500;
             cursor: pointer;
+            min-height: 38px;
             transition: all 0.15s;
         }
         .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
-        .cat-pill:focus-visible {
-            outline: 2px solid var(--primary);
-            outline-offset: 2px;
-        }
+        .cat-pill:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
         .cat-pill.active {
             background: var(--primary);
             color: #fff;
             border-color: var(--primary);
         }
-        .cat-pill.active:hover { background: var(--primary-hover); color: #fff; }
 
         /* ---------- Grid / Cards ---------- */
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
             gap: var(--space-4);
         }
-
         .card {
             position: relative;
             display: flex;
             flex-direction: column;
             background: var(--card);
             border-radius: var(--radius-lg);
-            padding: var(--space-5);
+            padding: var(--space-4) var(--space-4) var(--space-5);
             text-decoration: none;
             color: inherit;
-            box-shadow: var(--shadow);
+            box-shadow: var(--shadow-sm);
             transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
             border: 1px solid var(--border);
+            overflow: hidden;
         }
-
         .card:hover {
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
@@ -406,23 +438,24 @@ layout: null
             outline-offset: 2px;
             transform: translateY(-2px);
         }
-
         .card.hidden { display: none; }
 
         .fav-btn {
             position: absolute;
-            top: 12px;
-            right: 12px;
+            top: 10px;
+            right: 10px;
             background: transparent;
             border: none;
             font-size: 20px;
             line-height: 1;
             cursor: pointer;
             color: var(--muted);
-            opacity: 0.45;
-            padding: 6px;
+            opacity: 0.4;
+            padding: 8px;
             z-index: 2;
             border-radius: var(--radius-sm);
+            min-width: 36px;
+            min-height: 36px;
             transition: opacity 0.15s, color 0.15s, background 0.15s;
         }
         .fav-btn:hover { opacity: 1; background: var(--bg); }
@@ -439,36 +472,56 @@ layout: null
             gap: 10px;
             margin-bottom: var(--space-3);
         }
-
-        .card-icon { font-size: 32px; line-height: 1; display: inline-flex; }
+        .card-icon {
+            width: 44px; height: 44px;
+            font-size: 22px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
         .card-icon img {
-            width: 32px; height: 32px;
+            width: 26px; height: 26px;
             object-fit: contain;
             border-radius: 6px;
         }
-
         .card-badge {
             font-size: 11px;
             font-weight: 600;
-            padding: 3px 8px;
+            padding: 4px 9px;
             border-radius: 6px;
-            background: var(--bg);
-            color: var(--muted);
+            background: var(--primary-light);
+            color: var(--primary);
             letter-spacing: 0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: calc(100% - 60px);
+        }
+        [data-theme="dark"] .card-badge {
+            background: #1e3a8a;
+            color: #93c5fd;
         }
 
         .card-title {
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             margin: 0 0 6px;
-            padding-right: 24px;
+            padding-right: 20px;
             line-height: 1.35;
         }
         .card-desc {
-            font-size: 14px;
+            font-size: 13.5px;
             color: var(--muted);
             margin: 0;
             line-height: 1.45;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         /* ---------- Ad slots ---------- */
@@ -482,34 +535,72 @@ layout: null
             overflow: hidden;
         }
 
-        /* ---------- SEO block ---------- */
+        /* ---------- SEO article ---------- */
         .seo-block {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
-            padding: var(--space-5) var(--space-6);
+            padding: var(--space-6);
             margin-top: var(--space-6);
-            font-size: 14px;
-            color: var(--muted);
-            line-height: 1.6;
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
         }
         .seo-block h2 {
-            font-size: 18px;
+            font-size: clamp(18px, 1.2vw + 14px, 22px);
             color: var(--text);
-            margin: 0 0 var(--space-2);
+            margin: 0 0 var(--space-3);
+            padding-bottom: var(--space-2);
+            border-bottom: 2px solid var(--primary-light);
+            letter-spacing: -0.01em;
         }
-        .seo-block p { margin: 0; }
+        .seo-block h3 {
+            font-size: clamp(15px, 0.8vw + 12px, 17px);
+            color: var(--text);
+            margin: var(--space-5) 0 var(--space-2);
+        }
+        .seo-block p { margin: 0 0 var(--space-3); color: var(--muted); }
+        .seo-block strong { color: var(--text); font-weight: 700; }
 
-        /* ---------- Empty states ---------- */
-        .empty-state {
-            text-align: center;
-            padding: var(--space-8) var(--space-5);
-            color: var(--muted);
+        /* ---------- FAQ ---------- */
+        .faq-block { margin-top: var(--space-6); }
+        .faq-block details {
             background: var(--card);
-            border: 1px dashed var(--border);
-            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: var(--space-3) var(--space-4);
+            margin-bottom: var(--space-2);
+            transition: border-color 0.15s;
         }
-        .empty-state p { margin: 0; }
+        .faq-block details:hover,
+        .faq-block details[open] { border-color: var(--primary); }
+        .faq-block summary {
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px;
+            list-style: none;
+            position: relative;
+            padding-right: 24px;
+            color: var(--text);
+        }
+        .faq-block summary::-webkit-details-marker { display: none; }
+        .faq-block summary::after {
+            content: '+';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: var(--primary);
+            line-height: 1;
+        }
+        .faq-block details[open] summary::after { content: '−'; }
+        .faq-block details p {
+            margin: var(--space-3) 0 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
 
         /* ---------- Footer ---------- */
         footer {
@@ -520,7 +611,7 @@ layout: null
             font-size: 13px;
             color: var(--muted);
         }
-        footer p { margin: 0; }
+        footer p { margin: 0 0 6px; }
 
         /* ---------- Cookie bar ---------- */
         .cookie-bar {
@@ -547,12 +638,12 @@ layout: null
             background: var(--primary);
             color: #fff;
             border: none;
-            padding: 8px 14px;
+            padding: 9px 16px;
             border-radius: var(--radius-sm);
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
-            transition: background 0.15s;
+            min-height: 36px;
         }
         .cookie-bar button:hover { background: var(--primary-hover); }
 
@@ -564,24 +655,17 @@ layout: null
             .wrap { padding: var(--space-4) var(--space-3) 0; }
             .topbar-inner { padding: var(--space-2) var(--space-3); }
             .grid { gap: var(--space-3); }
-            .card { padding: var(--space-4); }
+            .card { padding: var(--space-3) var(--space-3) var(--space-4); }
+            .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .seo-block { padding: var(--space-4); margin-top: var(--space-5); }
-            .rsy-slot { margin: var(--space-4) 0; }
-            footer { margin-top: var(--space-5); }
         }
-
         @media (max-width: 400px) {
             .cookie-bar {
-                left: var(--space-2);
-                right: var(--space-2);
-                bottom: var(--space-2);
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
+                left: var(--space-2); right: var(--space-2); bottom: var(--space-2);
+                flex-direction: column; align-items: stretch; text-align: center;
             }
             .cookie-bar button { width: 100%; }
         }
-
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 transition-duration: 0.01ms !important;
@@ -629,11 +713,18 @@ layout: null
 
     <main class="wrap" id="main">
         <header class="hero">
-            <h1>Онлайн-инструменты и калькуляторы</h1>
-            <p class="subtitle">Быстрые бесплатные сервисы для расчетов, текста, изображений и бизнеса. Работают мгновенно прямо в браузере.</p>
+            <h1>Онлайн-калькуляторы и инструменты — бесплатно, без регистрации</h1>
+            <p class="subtitle">Быстрые сервисы для финансов, текста, изображений и бизнеса. Все расчёты выполняются прямо в браузере — без установки и без передачи данных на сервер.</p>
+
+            <div class="hero-stats" aria-label="Статистика каталога">
+                <div class="hero-stat"><strong>{{ apps.size }}</strong><span>инструментов</span></div>
+                <div class="hero-stat"><strong>{{ categories.size }}</strong><span>категорий</span></div>
+                <div class="hero-stat"><strong>0 ₽</strong><span>бесплатно</span></div>
+                <div class="hero-stat"><strong>100%</strong><span>локально</span></div>
+            </div>
 
             <div class="search-box">
-                <input type="search" class="search-input" id="searchInput" placeholder="Поиск инструмента…" autocomplete="off" aria-label="Поиск инструмента">
+                <input type="search" class="search-input" id="searchInput" placeholder="Поиск инструмента — например, НДС или калории…" autocomplete="off" aria-label="Поиск инструмента">
                 <kbd class="search-kbd" aria-hidden="true">/</kbd>
             </div>
 
@@ -691,13 +782,56 @@ layout: null
 
         <div class="rsy-slot" id="yandex_rtb_home_bottom"></div>
 
-        <section class="seo-block">
-            <h2>Бесплатные веб-сервисы без регистрации</h2>
-            <p>Все калькуляторы, конвертеры и генераторы на портале работают локально в вашем браузере. Мы не передаем введенные тексты, цифры и файлы на сторонние серверы — это гарантирует мгновенную скорость работы на смартфонах и компьютерах, а также полную конфиденциальность ваших данных.</p>
+        <section class="seo-block" aria-labelledby="seo-heading">
+            <h2 id="seo-heading">Онлайн-инструменты для работы и повседневных задач</h2>
+            <p>Web Zveno Утилиты — это каталог бесплатных онлайн-сервисов: калькуляторы, конвертеры, генераторы и небольшие веб-приложения, которые помогают быстро решить конкретную задачу без установки программ и регистрации. Каждый инструмент открывается прямо в браузере на компьютере или смартфоне — достаточно ввести данные и получить результат за секунду.</p>
+            <p>Все вычисления выполняются локально на вашем устройстве. Введённые суммы, тексты и загруженные файлы не отправляются на серверы сайта, поэтому сервисами можно безопасно пользоваться для работы с чувствительными данными: реквизитами, договорами и коммерческой информацией.</p>
+
+            <h3>Финансовые и налоговые калькуляторы</h3>
+            <p>Для бухгалтеров, предпринимателей и самозанятых собраны <strong>калькулятор НДС</strong> (22%, 10%, 7% и 5% для УСН), <strong>калькулятор НДФЛ</strong> с прогрессивной шкалой, <strong>калькулятор страховых взносов ИП</strong>, <strong>УСН 6% и 15%</strong>, <strong>АУСН</strong> и <strong>стоимости патента</strong>. Для селлеров маркетплейсов — калькуляторы юнит-экономики <strong>Wildberries</strong> и <strong>Ozon</strong>, расчёт комиссий эквайринга и СБП, а также генератор счёта на оплату в PDF. Для частных задач доступны калькуляторы <strong>ипотеки с досрочным погашением</strong>, потребительского кредита, вкладов с капитализацией, налогового вычета, алиментов, отпускных и больничных.</p>
+
+            <h3>Инструменты для текста, SEO и веб-разработки</h3>
+            <p>Копирайтерам, редакторам и SEO-специалистам поможет <strong>счётчик символов и слов</strong> с проверкой лимитов для Яндекс Директ, Telegram и метатегов, <strong>генератор UTM-меток</strong> и парсер рекламных ссылок, транслитерация для ЧПУ, исправление раскладки клавиатуры, изменение регистра, удаление дубликатов строк и сравнение текстов. Разработчикам пригодятся форматтер JSON, конвертеры YAML ↔ JSON, Base64, Markdown в HTML, минификатор и beautifier кода, декодер JWT, генератор хешей MD5/SHA-256, UUID, тестер регулярных выражений, визуальные генераторы CSS (тени, градиенты, glassmorphism, border-radius, flexbox и grid), а также калькулятор IP-подсетей и контрастности WCAG.</p>
+
+            <h3>Конвертеры и работа с изображениями</h3>
+            <p>В разделе изображений собраны быстрые конвертеры форматов (<strong>WebP в JPG</strong>, <strong>HEIC в JPG</strong>, JPG в WebP, SVG в PNG), сжатие фото без потери качества, изменение размера, обрезка под карточки Wildberries и Ozon, наложение водяного знака, удаление EXIF-метаданных, склейка скриншотов, пипетка цвета и палитра из фото. Для маркетинга — генератор <strong>QR-кодов</strong> (в том числе для Wi-Fi и СБП), штрихкодов EAN-13, Open Graph превью и мокапов.</p>
+
+            <h3>Здоровье, учёба и повседневные задачи</h3>
+            <p>Для здоровья доступны <strong>калькулятор калорий и БЖУ</strong>, индекса массы тела (ИМТ) и процента жира, нормы воды, калькулятор алкоголя, ПДР и овуляции, фаз сна, пульсовых зон для бега и дозировок детских жаропонижающих. Школьникам и студентам помогут калькуляторы процентов, дробей, квадратных уравнений, матриц, площади и объёма фигур, теоремы Пифагора, систем счисления, перевод баллов ЕГЭ и ОГЭ. В бытовом разделе — калькуляторы обоев, плитки, ламината, штукатурки, краски, бетона, сечения кабеля и мощности кондиционера, расчёт расхода топлива и тормозного пути, шинный калькулятор и стоимость владения автомобилем.</p>
+
+            <h3>Почему выбирают Web Zveno Утилиты</h3>
+            <ul style="margin:0 0 var(--space-3);padding-left:var(--space-5);color:var(--muted);">
+                <li style="margin-bottom:6px;"><strong>Без регистрации и SMS</strong> — открывайте инструмент и работайте сразу.</li>
+                <li style="margin-bottom:6px;"><strong>Мгновенно</strong> — расчёты идут в браузере, без загрузки страниц и ожидания сервера.</li>
+                <li style="margin-bottom:6px;"><strong>Безопасно</strong> — данные не покидают ваше устройство, файлы не сохраняются на сервере.</li>
+                <li style="margin-bottom:6px;"><strong>Адаптивно</strong> — одинаково удобно на ПК, планшете и смартфоне на Android и iOS.</li>
+                <li><strong>Актуально</strong> — калькуляторы налогов и взносов обновляются под ставки и лимиты 2026 года.</li>
+            </ul>
+        </section>
+
+        <section class="seo-block faq-block" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Частые вопросы</h2>
+            <details>
+                <summary>Сервисы действительно бесплатные?</summary>
+                <p>Да. Все онлайн-калькуляторы и генераторы доступны бесплатно, без регистрации, без подписки и без ограничения по количеству расчётов.</p>
+            </details>
+            <details>
+                <summary>Куда передаются мои данные?</summary>
+                <p>Никуда. Расчёты и конвертации выполняются локально в браузере на вашем устройстве. Введённые суммы, тексты и файлы не отправляются на серверы сайта.</p>
+            </details>
+            <details>
+                <summary>Можно ли пользоваться сервисами с телефона?</summary>
+                <p>Да. Все инструменты адаптированы под смартфоны и планшеты на Android и iOS, работают в Chrome, Safari, Firefox и Яндекс Браузере.</p>
+            </details>
+            <details>
+                <summary>Учитывают ли калькуляторы изменения 2026 года?</summary>
+                <p>Да. Калькуляторы НДС, НДФЛ, УСН и страховых взносов обновлены с учётом ставок и лимитов 2026 года, включая ставку НДС 22% и прогрессивную шкалу НДФЛ.</p>
+            </details>
         </section>
 
         <footer>
             <p>© {{ 'now' | date: "%Y" }} Утилиты Онлайн. Все инструменты предоставляются бесплатно в справочных целях.</p>
+            <p>Расчёты носят информационный характер и не заменяют консультацию специалиста.</p>
         </footer>
     </main>
 
@@ -712,10 +846,7 @@ layout: null
 
         /* ---------- 1. Тема ---------- */
         var root = document.documentElement;
-        try {
-            if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
-        } catch (_) {}
-
+        try { if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark'); } catch (_) {}
         document.getElementById('themeToggle').addEventListener('click', function () {
             var isDark = root.getAttribute('data-theme') === 'dark';
             root.setAttribute('data-theme', isDark ? 'light' : 'dark');
@@ -727,7 +858,6 @@ layout: null
         var overlay = document.getElementById('drawerOverlay');
         var openBtn = document.getElementById('openDrawer');
         var closeBtn = document.getElementById('closeDrawer');
-
         function toggleDrawer(open) {
             drawer.classList.toggle('open', open);
             overlay.classList.toggle('open', open);
@@ -745,7 +875,6 @@ layout: null
         var favs = [];
         try { favs = JSON.parse(localStorage.getItem('fav_apps') || '[]'); } catch (_) { favs = []; }
         var currentCat = 'all';
-
         var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
         var searchInput = document.getElementById('searchInput');
         var noResults = document.getElementById('noResults');
@@ -766,8 +895,7 @@ layout: null
                 e.stopPropagation();
                 var url = btn.dataset.favUrl;
                 var idx = favs.indexOf(url);
-                if (idx === -1) favs.push(url);
-                else favs.splice(idx, 1);
+                if (idx === -1) favs.push(url); else favs.splice(idx, 1);
                 try { localStorage.setItem('fav_apps', JSON.stringify(favs)); } catch (_) {}
                 updateFavUI();
                 if (currentCat === 'fav') filterCards();
@@ -816,13 +944,12 @@ layout: null
         try {
             var urlParams = new URLSearchParams(window.location.search);
             var q = urlParams.get('q');
-            if (q) { searchInput.value = q; }
+            if (q) searchInput.value = q;
         } catch (_) {}
 
         updateFavUI();
         filterCards();
 
-        // Страховка: пересчитать фильтр при возврате по кнопке «Назад» (bfcache)
         window.addEventListener('pageshow', function () {
             filterCards();
             updateFavUI();
