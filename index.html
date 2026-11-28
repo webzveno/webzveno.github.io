@@ -39,6 +39,27 @@ layout: null
 
 {%- assign seo = site.data.seo -%}
 {%- assign SEO_LIST_LIMIT = 5 -%}
+
+{%- comment -%}
+4. Сортировка категорий по order из _data/seo.yml (если задан),
+   иначе — по алфавиту в конце. Опционально: без order всё работает.
+{%- endcomment -%}
+{%- assign cats_ordered = "" | split: "" -%}
+{%- for i in (1..50) -%}
+    {%- for c in explicit_categories -%}
+        {%- assign m = seo.categories[c] -%}
+        {%- if m.order == i -%}
+            {%- assign cats_ordered = cats_ordered | push: c -%}
+        {%- endif -%}
+    {%- endfor -%}
+{%- endfor -%}
+{%- for c in explicit_categories -%}
+    {%- assign m = seo.categories[c] -%}
+    {%- unless m.order -%}
+        {%- assign cats_ordered = cats_ordered | push: c -%}
+    {%- endunless -%}
+{%- endfor -%}
+{%- assign explicit_categories = cats_ordered -%}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -648,13 +669,12 @@ layout: null
         <div class="rsy-slot" id="yandex_rtb_home_bottom"></div>
 
         {%- comment -%}
-          SEO-секция. Логика:
-          - Для каждой категории берём метаданные из _data/seo.yml
-          - Если задан cat_meta.list — он ЗАМЕНЯЕТ автовыборку (только указанные URL)
-          - Иначе — автовыборка (первые SEO_LIST_LIMIT сервисов категории по order)
-          - Если указанных URL нет в каталоге — они молча пропускаются
-          - Если сервисов в категории больше, чем показано — ссылка «Ещё X»
-          - Если ручной список пуст (все URL не найдены) — fallback на автовыборку
+          SEO-секция:
+          - Список сервисов выводим ТОЛЬКО если в категории > SEO_LIST_LIMIT,
+            иначе дублировали бы карточки выше.
+          - Если задан cat_meta.list — он заменяет автовыборку.
+          - Обрезка описаний по словам (truncatewords).
+          - Пробел перед тире сохраняется (без {%- вокруг условия).
         {%- endcomment -%}
         <section class="seo-block" aria-labelledby="seo-heading">
             <h2 id="seo-heading">{{ seo.intro.heading | default: "Онлайн-инструменты для работы и повседневных задач" }}</h2>
@@ -673,49 +693,51 @@ layout: null
                         <p>{{ cat_meta.lead }}</p>
                     {%- endif -%}
 
-                    {%- assign show_list = "" | split: "" -%}
-                    {%- if cat_meta.list and cat_meta.list.size > 0 -%}
-                        {%- for url_item in cat_meta.list -%}
-                            {%- assign url_clean = url_item | strip -%}
-                            {%- assign url_norm = url_clean -%}
-                            {%- unless url_norm contains '/' -%}
-                                {%- assign url_norm = '/apps/' | append: url_norm -%}
-                            {%- endunless -%}
-                            {%- for a in cat_apps -%}
-                                {%- if a.url == url_norm -%}
-                                    {%- assign dup = false -%}
-                                    {%- for s in show_list -%}
-                                        {%- if s.url == a.url -%}{%- assign dup = true -%}{%- break -%}{%- endif -%}
-                                    {%- endfor -%}
-                                    {%- if dup == false -%}
-                                        {%- assign show_list = show_list | push: a -%}
+                    {%- if cat_apps.size > SEO_LIST_LIMIT -%}
+                        {%- assign show_list = "" | split: "" -%}
+                        {%- if cat_meta.list and cat_meta.list.size > 0 -%}
+                            {%- for url_item in cat_meta.list -%}
+                                {%- assign url_clean = url_item | strip -%}
+                                {%- assign url_norm = url_clean -%}
+                                {%- unless url_norm contains '/' -%}
+                                    {%- assign url_norm = '/apps/' | append: url_norm -%}
+                                {%- endunless -%}
+                                {%- for a in cat_apps -%}
+                                    {%- if a.url == url_norm -%}
+                                        {%- assign dup = false -%}
+                                        {%- for s in show_list -%}
+                                            {%- if s.url == a.url -%}{%- assign dup = true -%}{%- break -%}{%- endif -%}
+                                        {%- endfor -%}
+                                        {%- if dup == false -%}
+                                            {%- assign show_list = show_list | push: a -%}
+                                        {%- endif -%}
+                                        {%- break -%}
                                     {%- endif -%}
-                                    {%- break -%}
-                                {%- endif -%}
+                                {%- endfor -%}
                             {%- endfor -%}
-                        {%- endfor -%}
-                    {%- endif -%}
+                        {%- endif -%}
 
-                    {%- if show_list.size == 0 -%}
-                        {%- assign show_list = cat_apps -%}
-                    {%- endif -%}
+                        {%- if show_list.size == 0 -%}
+                            {%- assign show_list = cat_apps -%}
+                        {%- endif -%}
 
-                    {%- assign show_limited = show_list | limit: SEO_LIST_LIMIT -%}
-                    <ul>
-                        {%- for a in show_limited -%}
-                            <li>
-                                <a href="{{ a.url | relative_url }}">{{ a.title | default: a.name | default: "Инструмент" }}</a>
-                                {%- assign a_desc = a.description | default: a.desc -%}
-                                {%- if a_desc -%} — {{ a_desc | truncate: 120 }}{%- endif -%}
-                            </li>
-                        {%- endfor -%}
-                    </ul>
+                        {%- assign show_limited = show_list | limit: SEO_LIST_LIMIT -%}
+                        <ul>
+                            {%- for a in show_limited -%}
+                                <li>
+                                    <a href="{{ a.url | relative_url }}">{{ a.title | default: a.name | default: "Инструмент" }}</a>
+                                    {%- assign a_desc = a.description | default: a.desc -%}
+                                    {% if a_desc %} — {{ a_desc | truncatewords: 18, '…' }}{% endif %}
+                                </li>
+                            {%- endfor -%}
+                        </ul>
 
-                    {%- if cat_apps.size > show_limited.size -%}
-                        {%- assign rest_count = cat_apps.size | minus: show_limited.size -%}
-                        <p class="seo-more">
-                            <a href="{{ '/' | relative_url }}?cat={{ cat | url_encode }}">Ещё {{ rest_count }} в категории «{{ cat }}» →</a>
-                        </p>
+                        {%- if cat_apps.size > show_limited.size -%}
+                            {%- assign rest_count = cat_apps.size | minus: show_limited.size -%}
+                            <p class="seo-more">
+                                <a href="{{ '/' | relative_url }}?cat={{ cat | url_encode }}">Ещё {{ rest_count }} в категории «{{ cat }}» →</a>
+                            </p>
+                        {%- endif -%}
                     {%- endif -%}
                 {%- endif -%}
             {%- endfor -%}
@@ -725,49 +747,51 @@ layout: null
                 <h3>{{ misc_meta.title | default: "Разное" }}</h3>
                 <p>{{ misc_meta.lead | default: "Уникальные инструменты, не вошедшие в основные разделы каталога." }}</p>
 
-                {%- assign show_misc = "" | split: "" -%}
-                {%- if misc_meta.list and misc_meta.list.size > 0 -%}
-                    {%- for url_item in misc_meta.list -%}
-                        {%- assign url_clean = url_item | strip -%}
-                        {%- assign url_norm = url_clean -%}
-                        {%- unless url_norm contains '/' -%}
-                            {%- assign url_norm = '/apps/' | append: url_norm -%}
-                        {%- endunless -%}
-                        {%- for a in misc_apps -%}
-                            {%- if a.url == url_norm -%}
-                                {%- assign dup = false -%}
-                                {%- for s in show_misc -%}
-                                    {%- if s.url == a.url -%}{%- assign dup = true -%}{%- break -%}{%- endif -%}
-                                {%- endfor -%}
-                                {%- if dup == false -%}
-                                    {%- assign show_misc = show_misc | push: a -%}
+                {%- if misc_apps.size > SEO_LIST_LIMIT -%}
+                    {%- assign show_misc = "" | split: "" -%}
+                    {%- if misc_meta.list and misc_meta.list.size > 0 -%}
+                        {%- for url_item in misc_meta.list -%}
+                            {%- assign url_clean = url_item | strip -%}
+                            {%- assign url_norm = url_clean -%}
+                            {%- unless url_norm contains '/' -%}
+                                {%- assign url_norm = '/apps/' | append: url_norm -%}
+                            {%- endunless -%}
+                            {%- for a in misc_apps -%}
+                                {%- if a.url == url_norm -%}
+                                    {%- assign dup = false -%}
+                                    {%- for s in show_misc -%}
+                                        {%- if s.url == a.url -%}{%- assign dup = true -%}{%- break -%}{%- endif -%}
+                                    {%- endfor -%}
+                                    {%- if dup == false -%}
+                                        {%- assign show_misc = show_misc | push: a -%}
+                                    {%- endif -%}
+                                    {%- break -%}
                                 {%- endif -%}
-                                {%- break -%}
-                            {%- endif -%}
+                            {%- endfor -%}
                         {%- endfor -%}
-                    {%- endfor -%}
-                {%- endif -%}
+                    {%- endif -%}
 
-                {%- if show_misc.size == 0 -%}
-                    {%- assign show_misc = misc_apps -%}
-                {%- endif -%}
+                    {%- if show_misc.size == 0 -%}
+                        {%- assign show_misc = misc_apps -%}
+                    {%- endif -%}
 
-                {%- assign misc_limited = show_misc | limit: SEO_LIST_LIMIT -%}
-                <ul>
-                    {%- for a in misc_limited -%}
-                        <li>
-                            <a href="{{ a.url | relative_url }}">{{ a.title | default: a.name | default: "Инструмент" }}</a>
-                            {%- assign a_desc = a.description | default: a.desc -%}
-                            {%- if a_desc -%} — {{ a_desc | truncate: 120 }}{%- endif -%}
-                        </li>
-                    {%- endfor -%}
-                </ul>
+                    {%- assign misc_limited = show_misc | limit: SEO_LIST_LIMIT -%}
+                    <ul>
+                        {%- for a in misc_limited -%}
+                            <li>
+                                <a href="{{ a.url | relative_url }}">{{ a.title | default: a.name | default: "Инструмент" }}</a>
+                                {%- assign a_desc = a.description | default: a.desc -%}
+                                {% if a_desc %} — {{ a_desc | truncatewords: 18, '…' }}{% endif %}
+                            </li>
+                        {%- endfor -%}
+                    </ul>
 
-                {%- if misc_apps.size > misc_limited.size -%}
-                    {%- assign rest_misc = misc_apps.size | minus: misc_limited.size -%}
-                    <p class="seo-more">
-                        <a href="{{ '/' | relative_url }}?cat=%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%B5">Ещё {{ rest_misc }} в разделе «Разное» →</a>
-                    </p>
+                    {%- if misc_apps.size > misc_limited.size -%}
+                        {%- assign rest_misc = misc_apps.size | minus: misc_limited.size -%}
+                        <p class="seo-more">
+                            <a href="{{ '/' | relative_url }}?cat=%D0%A0%D0%B0%D0%B7%D0%BD%D0%BE%D0%B5">Ещё {{ rest_misc }} в разделе «Разное» →</a>
+                        </p>
+                    {%- endif -%}
                 {%- endif -%}
             {%- endif -%}
         </section>
