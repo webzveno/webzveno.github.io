@@ -1,0 +1,128 @@
+# _data/seo.yml
+# SEO-контент для главной страницы.
+# list внутри категории — необязателен. Если задан, заменяет автовыборку
+# при условии, что в категории > 5 сервисов. Если URL ещё нет в каталоге —
+# он молча пропускается. Если ни один URL не найден — fallback на автовыборку.
+
+intro:
+  heading: "Онлайн-инструменты для работы и повседневных задач"
+  paragraphs:
+    - "Web Zveno Утилиты — каталог бесплатных онлайн-сервисов: калькуляторы, конвертеры, генераторы и небольшие веб-приложения для быстрого решения конкретной задачи без регистрации. Каждый инструмент открывается прямо в браузере на компьютере или смартфоне."
+    - "Все вычисления выполняются локально на вашем устройстве: введённые суммы, тексты и загруженные файлы не отправляются на серверы сайта. Для аналитики посещаемости и показа рекламы используются обезличенные счётчики Яндекса — они видят факт визита, но не получают доступ к содержимому полей и файлов."
+
+categories:
+
+  Финансы:
+    order: 1
+    title: "Финансовые и налоговые калькуляторы"
+    lead: "Расчёты для бухгалтеров, предпринимателей и самозанятых: НДС, НДФЛ, страховые взносы, кредиты, вклады и юнит-экономика маркетплейсов. Калькуляторы обновлены под ставки и лимиты 2026 года."
+    list:
+      - kalkulyator-nds.html
+      - kalkulyator-ndfl.html
+      - kalkulyator-ipoteki.html
+      - kalkulyator-samozanyatogo.html
+      - kalkulyator-kredita.html
+
+  Текст:
+    order: 2
+    title: "Инструменты для текста и SEO"
+    lead: "Работа с текстом для копирайтеров, редакторов и SEO-специалистов: подсчёт символов и слов, генерация UTM-меток, транслитерация, исправление раскладки и конструктор метатегов Title и Description."
+    list:
+      - podschet-simvolov.html
+      - generator-utm.html
+      - translit-online.html
+      - ispravlenie-raskladki.html
+      - generator-meta-tegov.html
+
+  Изображения:
+    order: 3
+    title: "Конвертеры и работа с изображениями"
+    lead: "Быстрые конвертеры WebP, HEIC и SVG, сжатие фото без потери качества, изменение размера, обрезка под карточки Wildberries и Ozon, генераторы QR-кодов и штрихкодов — всё в браузере, без загрузки на сервер."
+    list:
+      - webp-v-jpg.html
+      - szhatie-foto.html
+      - generator-qr.html
+      - heic-v-jpg.html
+      - jpg-v-webp.html
+
+  Здоровье:
+    order: 4
+    title: "Калькуляторы здоровья и фитнеса"
+    lead: "Калории и БЖУ, индекс массы тела, норма воды, фазы сна, пульсовые зоны для бега, срок беременности и дозировки лекарств — расчёты для контроля самочувствия и тренировок."
+    list:
+      - kalkulyator-kalorij.html
+      - kalkulyator-imt.html
+      - kalkulyator-alkogolya.html
+      - kalkulyator-pdr.html
+      - kalkulyator-faz-sna.html
+
+  Учёба:
+    order: 5
+    title: "Калькуляторы для учёбы и школьников"
+    lead: "Математика, физика и химия для школьников и студентов: калькуляторы процентов, дробей, квадратных уравнений, матриц и площади фигур, а также тренажёр устного счёта и перевод баллов ЕГЭ."
+    list:
+      - kalkulyator-procentov.html
+      - kalkulyator-drobej.html
+      - kvadratnye-uravneniya.html
+      - perevod-ballov-ege.html
+      - trenazher-ustnogo-scheta.html
+
+  Авто:
+    order: 6
+    title: "Автомобильные калькуляторы"
+    lead: "Расчёт расхода топлива и стоимости поездки, шинный калькулятор, транспортный налог, растаможка и КБМ ОСАГО — сервисы для автовладельцев и покупателей б/у машин."
+    list:
+      - raskhod-topliva.html
+      - shinnyj-kalkulyator.html
+      - transportnyj-nalog.html
+      - kalkulyator-rastamozhki.html
+      - kalkulyator-kbm-osago.html
+
+  Ремонт:
+    order: 7
+    title: "Строительные и ремонтные калькуляторы"
+    lead: "Расчёт обоев, плитки, ламината, краски, штукатурки, бетона и сечения кабеля — калькуляторы материалов и сметы для ремонта, стройки и отделочных работ."
+    list:
+      - kalkulyator-oboev.html
+      - kalkulyator-plitki.html
+      - kalkulyator-laminata.html
+      - kalkulyator-betona.html
+      - kalkulyator-kraski.html
+
+  Разработка:
+    order: 8
+    title: "Инструменты для разработчиков"
+    lead: "Форматтер JSON и YAML, конвертеры Base64 и Unix Timestamp, генераторы паролей, хешей и UUID, тестер регулярных выражений и визуальные генераторы CSS — для веб-разработки и DevOps."
+    list:
+      - generator-parolej.html
+      - format-json.html
+      - unix-timestamp.html
+      - json-v-csv.html
+      - base64-konverter.html
+
+  Быт:
+    order: 9
+    title: "Инструменты для повседневных задач"
+    lead: "Таймер Помодоро, кулинарный конвертер мер и весов, калькулятор дат и точного возраста, генератор случайных чисел — мелкие помощники для дома и семьи."
+    list:
+      - kalkulyator-dat.html
+      - randomajzer.html
+      - tajmer-pomodoro.html
+      - kulinarnyj-konverter.html
+      - tochnyj-vozrast.html
+
+  Игры:
+    order: 10
+    title: "Тесты, игры и генераторы"
+    lead: "Мини-игры и онлайн-тесты для тренировки памяти и разминки для мозга: 2048, «5 букв», таблицы Шульте, генератор ников и тесты на совместимость."
+    list:
+      - generator-niknejmov.html
+      - sovmestimost-po-date.html
+      - igra-2048.html
+      - igra-5-bukv.html
+      - tablicy-shulte.html
+
+  Разное:
+    order: 99
+    title: "Уникальные инструменты"
+    lead: "Отдельные сервисы, не вошедшие в основные разделы: полезные мелочи, эксперименты и генераторы на все случаи."
